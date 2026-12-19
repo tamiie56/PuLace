@@ -333,23 +333,3 @@ html:has([data-intro="play"]) .fade-up { animation-play-state: paused; }
 @keyframes smokeRise { 0% { transform: translateY(8px) scale(.8); opacity: 0; } 25% { opacity: .75; } 100% { transform: translateY(-26px) scale(1.25); opacity: 0; } }
 .smoke { transform-box: fill-box; transform-origin: 50% 100%; animation: smokeRise 3.4s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .dhak-stick, .dhak-body, .smoke { animation: none; } }
-
-/* ===== Intro v3: "Dhaker Bol" (Pujo elements pop in on a lal-par cream stage, iris-out exit) ===== */
-@keyframes in3Pop { 0% { opacity: 0; transform: scale(0) rotate(-24deg); } 60% { opacity: 1; transform: scale(1.18) rotate(6deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
-@keyframes in3Bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-7px) rotate(2deg); } }
-@keyframes in3Beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
-@keyframes in3Spin { to { transform: rotate(360deg); } }
-@keyframes in3Bloom { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
-@keyframes in3Bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes in3Out { 0% { clip-path: circle(150% at 50% 46%); } 100% { clip-path: circle(0% at 50% 46%); } }
-@keyframes in3Fall { 0% { opacity: 0; transform: translate3d(0,-10vh,0) rotate(0); } 10% { opacity: 1; } 100% { opacity: 1; transform: translate3d(var(--dx),110vh,0) rotate(var(--rot)); } }
-.in3-bg { background: radial-gradient(70% 60% at 50% 42%, #fffaf0 0%, #fdf3e6 60%, #f8e0c0 100%); }
-.in3-wheel { opacity: 0; animation: in3Bloom 1.2s cubic-bezier(.2,.8,.2,1) .2s both, in3Spin 40s linear 1.4s infinite; }
-.in3-pop { opacity: 0; animation: in3Pop .7s cubic-bezier(.3,1.4,.5,1) var(--d) both; }
-.in3-pop > * { animation: in3Bob 2.6s ease-in-out calc(var(--d) + .8s) infinite; }
-.in3-pop.in3-dhak { animation: in3Pop .7s cubic-bezier(.3,1.4,.5,1) var(--d) both; }
-.in3-dhak > * { animation: in3Beat .5s ease-in-out calc(var(--d) + .8s) infinite; transform-origin: 50% 70%; }
-.in3-petal { position: absolute; top: 0; opacity: 0; animation: in3Fall 6s linear var(--d) infinite; }
-.in3-bar { animation: in3Bar 5.2s linear both; }
-.in3-out { animation: in3Out 1s cubic-bezier(.7,0,.3,1) both; }
-@media (prefers-reduced-motion: reduce) { .in3-wheel,.in3-pop,.in3-pop > *,.in3-petal,.in3-bar,.in3-out { animation: none; opacity: 1; } .in3-petal { display: none; } }
