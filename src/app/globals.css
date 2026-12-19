@@ -324,3 +324,12 @@ html:has([data-intro="play"]) .fade-up { animation-play-state: paused; }
 @keyframes kashSway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
 .kash-sway { transform-origin: 50% 100%; animation: kashSway 5.5s ease-in-out infinite alternate; }
 @media (prefers-reduced-motion: reduce) { .kash-sway { animation: none; } }
+
+/* ===== Dhak beat, dhunuchi smoke ===== */
+@keyframes dhakBeat { 0%,100% { transform: rotate(0); } 50% { transform: rotate(-16deg); } }
+.dhak-stick { transform-box: fill-box; transform-origin: 0 0; animation: dhakBeat .62s ease-in-out infinite; }
+@keyframes dhakThump { 0%,100% { transform: scale(1); } 50% { transform: scale(1.018); } }
+.dhak-body { transform-box: fill-box; transform-origin: 50% 50%; animation: dhakThump .62s ease-in-out infinite; }
+@keyframes smokeRise { 0% { transform: translateY(8px) scale(.8); opacity: 0; } 25% { opacity: .75; } 100% { transform: translateY(-26px) scale(1.25); opacity: 0; } }
+.smoke { transform-box: fill-box; transform-origin: 50% 100%; animation: smokeRise 3.4s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .dhak-stick, .dhak-body, .smoke { animation: none; } }

@@ -7,6 +7,7 @@ import Skyline from "./Skyline";
 import Chalchitra from "./Chalchitra";
 import KashPhool from "./KashPhool";
 import LalPar from "./LalPar";
+import { Dhak, Dhunuchi, Joba } from "./PujaIcons";
 import { Mandala, Flower8 } from "./Motif";
 
 const ALPANA = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fdf3e6' stroke-opacity='.10' stroke-width='1'%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(0 32 32)'/%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(45 32 32)'/%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(90 32 32)'/%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(135 32 32)'/%3E%3Ccircle cx='32' cy='32' r='3.52'/%3E%3Ccircle cx='0' cy='0' r='8.96'/%3E%3Ccircle cx='64' cy='0' r='8.96'/%3E%3Ccircle cx='0' cy='64' r='8.96'/%3E%3Ccircle cx='64' cy='64' r='8.96'/%3E%3C/g%3E%3C/svg%3E\")";
@@ -72,6 +73,10 @@ export default function Hero() {
         <Flower8 className="spin-slow absolute right-[4%] top-[48%] w-4 opacity-70 [animation-direction:reverse] lg:hidden" />
 
         <Skyline className="absolute bottom-[26px] left-1/2 w-[max(100%,720px)] md:w-[max(100%,1000px)] -translate-x-1/2 opacity-90" />
+        {/* dhunuchi, dhak and joba at the foot of the arch (desktop) */}
+        <Dhunuchi className="absolute bottom-[34px] right-[33%] z-[3] hidden w-14 lg:block xl:right-[35%]" />
+        <Dhak className="absolute bottom-[30px] right-[26%] z-[3] hidden w-32 lg:block xl:right-[28%]" />
+        <Joba className="spin-slow absolute right-[5%] top-[34%] z-[3] hidden w-9 lg:block" />
         {/* kash phool in both corners */}
         <KashPhool seed={3} stalks={8} className="pointer-events-none absolute -left-4 bottom-[22px] h-[26vh] max-h-[240px] w-auto opacity-95 sm:left-2" />
         <KashPhool seed={9} stalks={9} className="pointer-events-none absolute -right-4 bottom-[22px] h-[30vh] max-h-[280px] w-auto opacity-95 sm:right-2" />

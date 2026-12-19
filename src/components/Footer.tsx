@@ -2,6 +2,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import LalPar from "./LalPar";
 import KashPhool from "./KashPhool";
+import { Kalash, Shankha } from "./PujaIcons";
 import Skyline from "./Skyline";
 import { Mandala } from "./Motif";
 import { Lantern } from "./Decor";
@@ -33,6 +34,7 @@ export default function Footer() {
           <Logo light />
           <p className="mt-4 text-[11px] leading-relaxed text-neutral-300">Premium sneakers.<br />Authentic style.<br />For every Pujo step you take.</p>
           <p className="mt-3 font-script text-lg leading-tight text-[#f6d98a]">পূজার প্রতিটি পদক্ষেপে</p>
+          <div className="mt-4 flex items-end gap-4 opacity-90"><Kalash className="h-16 w-auto" /><Shankha className="h-10 w-auto" /></div>
           <div className="mt-5 flex gap-4">
             {[InstagramIcon, TiktokIcon, YoutubeIcon, FacebookIcon].map((I, k) => (
               <a key={k} href="#" aria-label="Social link" className="transition hover:text-lime"><I /></a>

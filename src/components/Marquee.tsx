@@ -1,5 +1,5 @@
 import SectionSparkle from "./SectionSparkle";
-import { Flower8 } from "./Motif";
+import { Joba } from "./PujaIcons";
 
 const items = ["শুভ শারদীয়া", "Subho Pujo 2027", "Free Pujo gift box over $75", "আগমনী", "Code PUJO10", "ষষ্ঠী সেল", "Durga Puja Collection"];
 
@@ -15,7 +15,7 @@ export default function Marquee() {
             <div key={k} className="flex shrink-0 items-center" aria-hidden={k === 1}>
               {row.map((t, idx) => (
                 <span key={idx} className="flex items-center font-display text-[15px] font-bold tracking-[0.08em]">
-                  {t}<Flower8 className="mx-7 h-4 w-4 shrink-0" fill="#c1121f" />
+                  {t}<Joba className="mx-7 h-5 w-5 shrink-0" />
                 </span>
               ))}
             </div>

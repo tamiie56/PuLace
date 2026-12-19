@@ -1,6 +1,7 @@
 import { Mandala } from "./Motif";
 import { PandalRow } from "./Skyline";
 import { Lantern } from "./Decor";
+import { Joba, Dhak } from "./PujaIcons";
 
 const items = ["Free Pujo gift box over $75", "Fresh Pujo drops every day", "আগমনী", "Free delivery before Pujo", "Gift wrap on us", "ঢাকের তালে"];
 
@@ -18,6 +19,7 @@ export default function PujaBand() {
       <div className="pointer-events-none absolute left-[2.5%] top-0 hidden xl:block" aria-hidden="true"><Lantern id="eb1" color="#e03a3e" len={10} className="swing" /></div>
       <div className="pointer-events-none absolute right-[2.5%] top-0 hidden xl:block" aria-hidden="true"><Lantern id="eb3" color="#f08a24" len={24} className="swing [animation-delay:-2.1s]" /></div>
 
+      <Dhak className="pointer-events-none absolute bottom-2 left-[40%] hidden w-24 opacity-90 xl:block" />
       <div className="relative z-[2] mx-auto flex max-w-page items-center justify-between gap-8 px-4 py-14 sm:px-6">
         <h2 className="shrink-0 leading-[1.05]"><span className="font-script text-5xl text-[#b3202c] sm:text-7xl">শুভ শারদীয়া</span><br /><span className="font-display text-3xl font-bold sm:text-5xl">Subho Pujo.</span></h2>
 
@@ -28,7 +30,7 @@ export default function PujaBand() {
               <div key={k} className="flex shrink-0 items-center">
                 {items.map((t) => (
                   <span key={t + k} className="flex items-center whitespace-nowrap font-display text-xl font-bold tracking-wide text-[#1c0508]/80">
-                    {t}<span className="mx-6 inline-block h-2.5 w-2.5 rotate-45 bg-[#c1121f]" />
+                    {t}<Joba className="mx-6 h-5 w-5 shrink-0" />
                   </span>
                 ))}
               </div>
