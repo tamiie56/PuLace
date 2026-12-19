@@ -76,7 +76,7 @@ export default function Header() {
       {/* Mobile menu popup */}
       <div className={`fixed inset-0 z-50 flex items-center justify-center p-5 lg:hidden ${open ? "" : "pointer-events-none"}`} role="dialog" aria-modal="true" aria-label="Menu" aria-hidden={!open}>
         <div onClick={() => setOpen(false)} className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${open ? "opacity-100" : "opacity-0"}`} />
-        <div className={`relative w-full max-w-sm overflow-hidden rounded-3xl border border-[#f2a922]/60 bg-[linear-gradient(160deg,#0b3b2b_0%,#062219_100%)] p-6 text-white shadow-[0_20px_60px_rgba(0,0,0,.55)] transition-all duration-300 ${open ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}>
+        <div className={`relative w-full max-w-sm overflow-hidden rounded-3xl border border-[#f2a922]/60 bg-[linear-gradient(160deg,#8c1426_0%,#2f0a10_100%)] p-6 text-white shadow-[0_20px_60px_rgba(0,0,0,.55)] transition-all duration-300 ${open ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}>
           <div className="mb-5 flex items-center justify-between">
             <Logo light compact />
             <button aria-label="Close menu" onClick={() => setOpen(false)} className="flex h-9 w-9 items-center justify-center rounded-full border border-[#f2a922]/60 text-[#f6d98a]"><CloseIcon /></button>

@@ -5,6 +5,7 @@ import ArchEdge from "./ArchEdge";
 import SectionSparkle from "./SectionSparkle";
 import Skyline from "./Skyline";
 import { Mandala, Flower8 } from "./Motif";
+import KashPhool from "./KashPhool";
 
 const tags = ["Ashtami Whites", "Pandal-Hopping Comfort", "Kids' Pujo Pairs", "Dhunuchi-Dance Runners", "Gift-Boxed Pairs", "Shoe Care Kit"];
 
@@ -52,18 +53,15 @@ export default function PujaLamps() {
   const toggle = (i: number) => setLit((l) => l.map((v, k) => (k === i ? true : v)));
 
   return (
-    <section className="relative mt-16 overflow-hidden bg-[#2b0a0f] pt-6 text-white">
+    <section className="relative mt-16 overflow-hidden bg-[#4a0e17] pt-6 text-white">
       <div className="nightglow" aria-hidden />
-      <div className="starfield" aria-hidden />
-      {[["12%", "30%"], ["30%", "70%"], ["55%", "18%"], ["78%", "55%"], ["90%", "25%"]].map(([l, t], i) => (
-        <span key={i} className="twinkle" style={{ left: l, top: t, animationDelay: `${i * 0.6}s` }} aria-hidden />
-      ))}
       <ArchEdge />
       <SectionSparkle />
       <div className="relative mx-auto grid max-w-[1640px] items-center gap-10 px-4 pb-20 pt-20 sm:px-6 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] lg:gap-12 lg:px-10">
         <div>
-          <p className="mb-3 text-[11px] font-extrabold uppercase tracking-[0.3em] text-lime">✦ Pujo Bonus</p>
-          <h2 className="font-display text-5xl font-bold uppercase leading-[1.02] sm:text-6xl">Light the Prodip.<br /><span className="text-gold">Unlock your Pujo Bonus.</span></h2>
+          <p className="font-script text-3xl leading-none text-lime sm:text-4xl">প্রদীপ জ্বালাও</p>
+          <p className="mb-3 mt-2 text-[11px] font-extrabold uppercase tracking-[0.3em] text-[#f6d98a]">✦ Pujo Bonus</p>
+          <h2 className="font-display text-4xl font-bold leading-[1.1] sm:text-5xl">Light the Prodip.<br /><span className="text-gold">Unlock your Pujo Bonus.</span></h2>
           <p className="mt-4 max-w-sm text-sm text-white/65">Tap each Pujo lamp to light it and reveal this season’s festive perks — light all five and watch the night sky celebrate.</p>
           <ul className="mt-8 grid max-w-md grid-cols-2 gap-3">
             {tags.map((t, i) => (
@@ -77,8 +75,7 @@ export default function PujaLamps() {
 
         <div className="relative">
           <div className="relative rounded-[22px] shadow-[0_30px_80px_rgba(0,0,0,.6),0_0_90px_rgba(242,169,34,.28)] ring-2 ring-[#f2a922]/80">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,#041a14_0%,#0b3b2b_60%,#125c40_100%)] sm:aspect-[16/10]">
-              <div className="starfield" aria-hidden />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,#3a0a12_0%,#7a1424_60%,#b3202c_100%)] sm:aspect-[16/10]">
               <Mandala id="fan-halo" className="halo-glow pointer-events-none absolute -right-4 top-[44%] w-[26%] max-w-[170px] opacity-90" />
               <Skyline className="pointer-events-none absolute bottom-0 left-1/2 w-[max(100%,760px)] -translate-x-1/2 opacity-80" />
               {/* faint curved "chala" gateways glowing behind the lamps */}
@@ -95,11 +92,9 @@ export default function PujaLamps() {
                   <Flower8 className="-ml-3 h-7 w-7" fill={i % 2 ? "#ff7a1a" : "#f2a922"} />
                 </div>
               ))}
-              {/* drifting sky lamps + a shooting star */}
-              {[["12%", "0s", "26px"], ["30%", "3.2s", "-24px"], ["52%", "6s", "30px"], ["68%", "1.6s", "-18px"], ["84%", "8s", "22px"]].map(([l, d, dx], i) => (
-                <span key={i} className="sky-lantern" style={{ left: l, animationDelay: d, ["--dx" as string]: dx }} aria-hidden="true" />
-              ))}
-              <span className="shoot" style={{ right: "6%", top: "10%" }} aria-hidden="true" />
+              {/* kash phool along the ground */}
+              <KashPhool seed={5} stalks={7} className="pointer-events-none absolute -left-3 bottom-0 z-[1] h-[30%] w-auto opacity-90" />
+              <KashPhool seed={11} stalks={7} className="pointer-events-none absolute -right-3 bottom-0 z-[1] h-[34%] w-auto opacity-90" />
               {count === lanterns.length && (
                 <div className="pointer-events-none absolute inset-0 z-[1]" aria-hidden="true">
                   <span className="ring-burst" style={{ left: "26%", top: "42%" }} />
@@ -107,8 +102,6 @@ export default function PujaLamps() {
                   <span className="ring-burst" style={{ left: "50%", top: "52%", animationDelay: "1.6s" }} />
                 </div>
               )}
-              <span className="twinkle gold" style={{ left: "8%", top: "62%" }} aria-hidden />
-              <span className="twinkle" style={{ left: "46%", top: "74%", animationDelay: ".9s" }} aria-hidden />
 
               {/* golden string the lamps hang from */}
               <div className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-transparent via-[#f2a922] to-transparent" aria-hidden />
@@ -130,7 +123,7 @@ export default function PujaLamps() {
               </div>
 
               <div className="absolute left-4 top-4 z-[3] hidden items-center gap-2 rounded-full bg-[#1c0508]/75 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white sm:flex">
-                <span className="text-[#f2a922]">🪔 Pujo</span> night
+                <span className="text-[#f2a922]">🪔 সন্ধ্যারতি</span> · Pujo evening
               </div>
               <div className="absolute inset-x-3 bottom-3 z-[3] flex items-center gap-3 rounded-full bg-[#1c0508]/80 px-3 py-1.5">
                 <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15"><div className="h-full rounded-full bg-gradient-to-r from-[#c1121f] via-[#f2a922] to-[#f6d98a] transition-[width] duration-500" style={{ width: `${pct}%` }} /></div>

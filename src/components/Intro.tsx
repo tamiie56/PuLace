@@ -12,7 +12,7 @@ let played = false;
 const PLAY_MS = 4300;   // before the gates open
 const OPEN_MS = 1150;   // gates slide apart
 
-const BG = "radial-gradient(55% 60% at 50% 38%, rgba(242,169,34,.34), transparent 70%), radial-gradient(45% 40% at 12% 85%, rgba(209,42,63,.34), transparent 70%), radial-gradient(45% 40% at 90% 80%, rgba(209,42,63,.30), transparent 70%), linear-gradient(180deg,#1a0508 0%,#4a0e17 60%,#2f0a10 100%)";
+const BG = "radial-gradient(55% 60% at 50% 38%, rgba(242,169,34,.34), transparent 70%), radial-gradient(45% 40% at 12% 85%, rgba(209,42,63,.34), transparent 70%), radial-gradient(45% 40% at 90% 80%, rgba(209,42,63,.30), transparent 70%), linear-gradient(180deg,#5a0f1a 0%,#8c1426 60%,#4a0e17 100%)";
 const LATTICE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f6d98a' stroke-opacity='.10' stroke-width='1'%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(0 32 32)'/%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(45 32 32)'/%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(90 32 32)'/%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(135 32 32)'/%3E%3Ccircle cx='32' cy='32' r='3.52'/%3E%3Ccircle cx='0' cy='0' r='8.96'/%3E%3Ccircle cx='64' cy='0' r='8.96'/%3E%3Ccircle cx='0' cy='64' r='8.96'/%3E%3Ccircle cx='64' cy='64' r='8.96'/%3E%3C/g%3E%3C/svg%3E\")";
 
 // curved "chala" gateway outlines (viewBox 0 0 300 420)
@@ -99,7 +99,7 @@ export default function Intro() {
             ))}
           </h1>
           <p className="intro-rise mt-2 text-[11px] font-semibold tracking-[0.7em] text-[#f2a922] sm:text-sm" style={{ animationDelay: "2.6s" }}>SNEAKERS</p>
-          <p className="intro-rise mt-3 font-bn text-base font-semibold text-white/80 sm:text-xl" style={{ animationDelay: "3s" }}>শুভ শারদীয়া · Subho Pujo 2027</p>
+          <p className="intro-rise mt-3 font-script text-2xl text-[#f6d98a] sm:text-4xl" style={{ animationDelay: "3s" }}>শুভ শারদীয়া <span className="font-sans text-xs font-semibold tracking-widest text-white/80 sm:text-sm">· SUBHO PUJO 2027</span></p>
         </div>
 
         <div className="absolute inset-x-0 bottom-0 z-10 flex items-center gap-4 px-6 pb-5 sm:px-10">

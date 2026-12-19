@@ -18,7 +18,7 @@ export default function CartDrawer() {
       )}
       <div className={`fixed inset-0 z-[60] ${drawerOpen ? "" : "pointer-events-none"}`}>
         <div onClick={() => setDrawerOpen(false)} className={`absolute inset-0 bg-[#0f0305]/70 transition-opacity ${drawerOpen ? "opacity-100" : "opacity-0"}`} />
-        <aside className={`arch-top !absolute right-0 top-0 flex h-full w-full max-w-md flex-col sparkling border-l-2 border-[#f7b733]/60 bg-[radial-gradient(120%_50%_at_50%_0%,#1d7a52_0%,transparent_70%),linear-gradient(180deg,#125c40_0%,#0b3b2b_55%,#072419_100%)] text-white shadow-[-20px_0_60px_rgba(0,0,0,.45)] transition-transform duration-300 ${drawerOpen ? "translate-x-0" : "translate-x-full"}`}>
+        <aside className={`arch-top !absolute right-0 top-0 flex h-full w-full max-w-md flex-col sparkling border-l-2 border-[#f7b733]/60 bg-[radial-gradient(120%_50%_at_50%_0%,#d12a3f_0%,transparent_70%),linear-gradient(180deg,#8c1426_0%,#4a0e17_55%,#2b0a0f_100%)] text-white shadow-[-20px_0_60px_rgba(0,0,0,.45)] transition-transform duration-300 ${drawerOpen ? "translate-x-0" : "translate-x-full"}`}>
           <div className="relative z-[4] flex items-center justify-between border-b border-white/15 px-5 pb-4 pt-[78px]">
             <LanternString className="pointer-events-none absolute inset-x-0 top-[34px] h-[34px] w-full" />
             <h2 className="font-display text-xl font-bold uppercase tracking-wider text-white">🪔 Your Pujo Cart ({cart.length})</h2>

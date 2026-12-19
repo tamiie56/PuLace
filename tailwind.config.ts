@@ -14,10 +14,14 @@ const config: Config = {
         neutral: colors.stone,
         snow: "#fdf3e6",     // ivory (like the white of a lal-par saree)
         night: "#2b0a0f",    // maroon night
+        sindoor: "#b3202c",  // lal-par red
+        alta: "#d4202c",     // alta / vermilion
+        terracotta: "#a8512f",
       },
       fontFamily: {
         sans: ["var(--font-dm)", "system-ui", "sans-serif"],
-        display: ["var(--font-oswald)", "Impact", "sans-serif"],
+        display: ["var(--font-serif)", "var(--font-bn)", "Georgia", "serif"],
+        script: ["var(--font-script)", "var(--font-bn)", "Georgia", "serif"],
         bn: ["var(--font-bn)", "var(--font-dm)", "system-ui", "sans-serif"],
       },
       maxWidth: { page: "1360px" },

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import ArchEdge from "./ArchEdge";
+import LalPar from "./LalPar";
+import KashPhool from "./KashPhool";
 import Skyline from "./Skyline";
 import { Mandala } from "./Motif";
 import { Lantern } from "./Decor";
@@ -24,13 +25,14 @@ const LETTERS = "PULACE".split("");
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-[#2b0a0f] pt-6 text-white">
+    <footer className="relative overflow-hidden bg-[#3a0a12] pt-6 text-white">
       <div className="nightglow opacity-60" aria-hidden />
-      <ArchEdge fill="#f2a922" />
+      <LalPar className="!absolute left-0 top-0" />
       <div className="relative mx-auto grid max-w-page grid-cols-3 gap-x-4 gap-y-8 px-4 pb-10 pt-16 sm:px-6 md:gap-10 md:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1.2fr]">
         <div className="col-span-3 md:col-span-1">
           <Logo light />
           <p className="mt-4 text-[11px] leading-relaxed text-neutral-300">Premium sneakers.<br />Authentic style.<br />For every Pujo step you take.</p>
+          <p className="mt-3 font-script text-lg leading-tight text-[#f6d98a]">পূজার প্রতিটি পদক্ষেপে</p>
           <div className="mt-5 flex gap-4">
             {[InstagramIcon, TiktokIcon, YoutubeIcon, FacebookIcon].map((I, k) => (
               <a key={k} href="#" aria-label="Social link" className="transition hover:text-lime"><I /></a>
@@ -58,7 +60,7 @@ export default function Footer() {
       </div>
       <div className="relative z-[1] mb-2 flex items-center justify-center gap-4 px-4" aria-hidden="true">
         <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#f2a922]/70 sm:w-32" />
-        <span className="puja-greet text-center font-bn text-sm font-semibold tracking-wide text-[#f6d98a] sm:text-base">✦ Subho Pujo · শুভ শারদীয়া ✦</span>
+        <span className="puja-greet text-center font-script text-xl tracking-wide text-[#f6d98a] sm:text-2xl">✦ শুভ শারদীয়া · Subho Pujo ✦</span>
         <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#f2a922]/70 sm:w-32" />
       </div>
 
@@ -66,6 +68,8 @@ export default function Footer() {
         {/* scene behind the letters: big glowing halo, pandal skyline, hanging Pujo lamps */}
         <Mandala id="ft-halo" className="halo-glow pointer-events-none absolute -right-6 -top-10 h-[70%] w-auto rotate-12 opacity-25" />
         <Skyline className="pointer-events-none absolute inset-x-0 bottom-0 h-auto w-full opacity-[.14]" />
+        <KashPhool seed={7} stalks={8} className="pointer-events-none absolute -left-2 bottom-0 hidden h-[60%] w-auto opacity-40 sm:block" />
+        <KashPhool seed={13} stalks={8} className="pointer-events-none absolute -right-2 bottom-0 hidden h-[60%] w-auto opacity-40 sm:block" />
         <div className="pointer-events-none absolute -top-12 inset-x-0 hidden h-px bg-gradient-to-r from-transparent via-[#f2a922]/60 to-transparent sm:block" aria-hidden="true" />
         <div className="pointer-events-none absolute -top-12 left-[1%] hidden sm:block" aria-hidden="true"><Lantern id="ft1" color="#e03a3e" len={8} className="swing origin-top scale-[.8]" /></div>
         <div className="pointer-events-none absolute -top-12 right-[1%] hidden sm:block" aria-hidden="true"><Lantern id="ft2" color="#ff9d2e" len={26} className="swing origin-top scale-[.8] [animation-delay:-1.6s]" /></div>

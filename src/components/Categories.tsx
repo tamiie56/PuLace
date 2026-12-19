@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Img from "./Img";
 import { ArrowRight } from "./Icons";
+import SectionTitle from "./SectionTitle";
 import { categories } from "@/lib/images";
 import { products } from "@/lib/products";
 
@@ -19,8 +20,8 @@ export default function Categories() {
 
   return (
     <section id="shop" className="mx-auto max-w-page scroll-mt-24 px-4 pt-12 sm:px-6">
-      <div className="mb-5 flex items-center justify-between">
-        <h2 className="font-display text-3xl font-semibold tracking-wide">Shop by Category</h2>
+      <div className="mb-6 flex items-end justify-between">
+        <SectionTitle bn="পূজার বাছাই">Shop by Category</SectionTitle>
         <Link href="/products" className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-wide hover:underline">View All <ArrowRight /></Link>
       </div>
 

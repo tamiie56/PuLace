@@ -1,8 +1,9 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { makeShiuli } from "@/lib/shiuli";
 
-// Soft golden sparkles drifting down the whole page. One lightweight canvas instead of dozens of DOM nodes.
-export default function Sparkles({ count = 42 }: { count?: number }) {
+// Shiuli flowers drifting down the whole page. One lightweight canvas instead of dozens of DOM nodes.
+export default function Sparkles({ count = 14 }: { count?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = ref.current;
@@ -13,16 +14,11 @@ export default function Sparkles({ count = 42 }: { count?: number }) {
     resize();
     window.addEventListener("resize", resize);
 
-    // pre-rendered glowing gold sprite
-    const spr = document.createElement("canvas"); spr.width = spr.height = 32;
-    const s = spr.getContext("2d")!;
-    const g = s.createRadialGradient(16, 16, 0, 16, 16, 16);
-    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.3, "rgba(255,236,170,.95)"); g.addColorStop(0.65, "rgba(242,169,34,.35)"); g.addColorStop(1, "rgba(242,169,34,0)");
-    s.fillStyle = g; s.fillRect(0, 0, 32, 32);
+    const spr = makeShiuli(40);
 
     const dust = Array.from({ length: count }, () => ({
       x: Math.random() * W, y: Math.random() * H,
-      r: 2 + Math.random() * 4.5, v: 14 + Math.random() * 30, ph: Math.random() * 6.28, sw: 10 + Math.random() * 20, tw: 0.6 + Math.random() * 1.4,
+      r: 5 + Math.random() * 5, v: 16 + Math.random() * 26, ph: Math.random() * 6.28, sw: 14 + Math.random() * 24, tw: 0.3 + Math.random() * 0.6,
     }));
 
     const loop = (t: number) => {
@@ -35,8 +31,9 @@ export default function Sparkles({ count = 42 }: { count?: number }) {
         f.y += f.v * dt;
         if (f.y > H + 10) { f.y = -10; f.x = Math.random() * W; }
         const x = f.x + Math.sin(t / 1600 + f.ph) * f.sw;
-        ctx.globalAlpha = 0.25 + 0.65 * (0.5 + 0.5 * Math.sin(t / 700 * f.tw + f.ph));
-        ctx.drawImage(spr, x - f.r, f.y - f.r, f.r * 2, f.r * 2);
+        ctx.globalAlpha = 0.85;
+        ctx.save(); ctx.translate(x, f.y); ctx.rotate(t / 1800 * f.tw + f.ph);
+        ctx.drawImage(spr, -f.r, -f.r, f.r * 2, f.r * 2); ctx.restore();
       }
       ctx.globalAlpha = 1;
     };

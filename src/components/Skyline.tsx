@@ -1,5 +1,5 @@
-// Durga Puja pandal skyline for the hero: Bengal "chala" roofs, a stepped shikhara tower, bamboo flag poles
-// and softly glowing arched windows (two layers).
+// Bengal village-pandal skyline: tal/coconut palms and distant chala (curved-roof) huts behind, a grand pandal with
+// chala roofs, a stepped shikhara tower, bamboo flag poles and softly glowing arched windows in front.
 const BASE = 320;
 
 // Curved Bengal "chala" roof (eaves sweep up at the corners).
@@ -47,25 +47,39 @@ export function Pole({ x, top, base = BASE, gold = true }: { x: number; top: num
   );
 }
 
+// Tal / coconut palm silhouette (trunk + drooping fronds).
+function Palm({ x, h, lean, color }: { x: number; h: number; lean: number; color: string }) {
+  const tx = x + lean, ty = BASE - h;
+  const fronds = [-165, -140, -112, -85, -58, -32, -12].map((deg, i) => {
+    const a = (deg * Math.PI) / 180, L = 46 + (i % 3) * 8;
+    const ex = tx + Math.cos(a) * L, ey = ty + Math.sin(a) * L * 0.55 + 16;
+    return `M${tx},${ty} Q${tx + Math.cos(a) * L * 0.5},${ty + Math.sin(a) * L * 0.55 - 12} ${ex.toFixed(1)},${ey.toFixed(1)}`;
+  }).join(" ");
+  return (
+    <g>
+      <path d={`M${x},${BASE} Q${x + lean * 0.2},${BASE - h * 0.55} ${tx},${ty}`} fill="none" stroke={color} strokeWidth="5" strokeLinecap="round" />
+      <path d={fronds} fill="none" stroke={color} strokeWidth="3.4" strokeLinecap="round" />
+      <circle cx={tx} cy={ty + 3} r="4" fill={color} />
+    </g>
+  );
+}
+
 const win = (x: number, y: number, k: number) => (
   <path key={`${x}-${y}`} className="bulb" style={{ animationDelay: `${(k % 5) * 0.4}s` }} d={`M${x},${y} v-14 a6 6 0 0 1 12 0 v14 Z`} fill="#ffd56b" opacity=".85" />
 );
 
 export default function Skyline({ className = "" }: { className?: string }) {
-  // back-layer city blocks (deterministic heights)
-  const blocks = Array.from({ length: 36 }, (_, i) => {
-    const h = 34 + ((Math.sin(i * 12.9898) * 43758.5453) % 1 + 1) % 1 * 64;
-    return { x: i * 46 - 10, h, w: 40 };
-  });
+  const palms = [[40, 150, 14], [210, 118, -10], [560, 132, 12], [640, 96, -8], [1190, 108, 10], [1300, 140, -12], [1530, 124, 12]];
   return (
     <svg className={className} viewBox={`0 0 1600 ${BASE}`} preserveAspectRatio="xMidYMax meet" aria-hidden="true">
-      {/* back layer */}
+      {/* back layer: palms + distant chala huts */}
       <g fill="#4d1019" opacity=".85">
-        {blocks.map((b, i) => <rect key={i} x={b.x} y={BASE - b.h} width={b.w} height={b.h} />)}
-        <Roof cx={150} base={BASE - 40} w={60} h={60} gold={false} />
-        <Roof cx={1480} base={BASE - 40} w={64} h={64} gold={false} />
-        <Pole x={70} top={170} gold={false} />
-        <Pole x={1560} top={160} gold={false} />
+        {palms.map(([x, h, l]) => <Palm key={x} x={x} h={h} lean={l} color="#4d1019" />)}
+        <rect x="90" y={BASE - 46} width="96" height="46" /><Roof cx={138} base={BASE - 46} w={56} h={46} gold={false} />
+        <rect x="1380" y={BASE - 44} width="90" height="44" /><Roof cx={1425} base={BASE - 44} w={54} h={44} gold={false} />
+        <rect x="0" y={BASE - 30} width="1600" height="30" />
+        <Pole x={70} top={190} gold={false} />
+        <Pole x={1560} top={180} gold={false} />
       </g>
       {/* front layer */}
       <g fill="#1a0508">

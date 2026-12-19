@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef } from "react";
+import { makeShiuli } from "@/lib/shiuli";
 
-// Golden sparkles that fall only inside their parent section (the parent must be position:relative).
+// Shiuli flowers that drift down only inside their parent section (the parent must be position:relative).
 export default function SectionSparkle({ count = 90, maxDpr = 2 }: { count?: number; maxDpr?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -23,17 +24,12 @@ export default function SectionSparkle({ count = 90, maxDpr = 2 }: { count?: num
     const io = new IntersectionObserver(([e]) => (vis = e.isIntersecting));
     io.observe(box);
 
-    const spr = document.createElement("canvas"); spr.width = spr.height = 48;
-    const s = spr.getContext("2d")!;
-    const g = s.createRadialGradient(24, 24, 0, 24, 24, 24);
-    g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.3, "rgba(255,240,190,.95)");
-    g.addColorStop(0.62, "rgba(242,169,34,.5)"); g.addColorStop(1, "rgba(201,154,46,0)");
-    s.fillStyle = g; s.fillRect(0, 0, 48, 48);
+    const spr = makeShiuli(48);
 
-    const dust = Array.from({ length: count }, () => ({
+    const dust = Array.from({ length: Math.max(6, Math.ceil(count * 0.35)) }, () => ({
       x: Math.random(), y: Math.random(),
-      r: 2.5 + Math.random() * 5, v: 16 + Math.random() * 36,
-      ph: Math.random() * 6.28, sw: 8 + Math.random() * 22, tw: 0.6 + Math.random() * 1.4,
+      r: 5 + Math.random() * 6, v: 14 + Math.random() * 26,
+      ph: Math.random() * 6.28, sw: 8 + Math.random() * 22, tw: 0.3 + Math.random() * 0.6,
     }));
 
     const loop = (t: number) => {
@@ -45,8 +41,9 @@ export default function SectionSparkle({ count = 90, maxDpr = 2 }: { count?: num
         f.y += (f.v * dt) / H;
         if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); }
         const x = f.x * W + Math.sin(t / 1600 + f.ph) * f.sw;
-        ctx.globalAlpha = 0.3 + 0.65 * (0.5 + 0.5 * Math.sin((t / 700) * f.tw + f.ph));
-        ctx.drawImage(spr, x - f.r, f.y * H - f.r, f.r * 2, f.r * 2);
+        ctx.globalAlpha = 0.8;
+        ctx.save(); ctx.translate(x, f.y * H); ctx.rotate(t / 1800 * f.tw + f.ph);
+        ctx.drawImage(spr, -f.r, -f.r, f.r * 2, f.r * 2); ctx.restore();
       }
       ctx.globalAlpha = 1;
     };
