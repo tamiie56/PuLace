@@ -334,22 +334,22 @@ html:has([data-intro="play"]) .fade-up { animation-play-state: paused; }
 .smoke { transform-box: fill-box; transform-origin: 50% 100%; animation: smokeRise 3.4s ease-out infinite; }
 @media (prefers-reduced-motion: reduce) { .dhak-stick, .dhak-body, .smoke { animation: none; } }
 
-/* ===== Intro v2: "Sondhya Aarti" (protima comes into focus, diyas light, zoom-through) ===== */
-@keyframes in2Spot { from { opacity: 0; transform: translate(-50%,-50%) scale(.3); } to { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
-@keyframes in2Focus { from { opacity: 0; filter: blur(18px) brightness(.5); transform: scale(1.12) translateY(18px); } to { opacity: 1; filter: blur(0) brightness(1); transform: scale(1) translateY(0); } }
-@keyframes in2Drift { from { transform: scale(1); } to { transform: scale(1.06); } }
-@keyframes in2Fade { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: none; } }
-@keyframes in2Light { from { opacity: 0; transform: translateY(8px) scale(.6); } to { opacity: 1; transform: none; } }
-@keyframes in2Smoke { 0% { opacity: 0; transform: translate3d(0,0,0) scale(.7); } 20% { opacity: .5; } 100% { opacity: 0; transform: translate3d(30px,-70vh,0) scale(1.8); } }
-@keyframes in2Bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-@keyframes in2Out { 0% { opacity: 1; transform: scale(1); filter: brightness(1); } 35% { filter: brightness(1.6); } 100% { opacity: 0; transform: scale(1.6); filter: brightness(2); } }
-.in2-bg { background: radial-gradient(70% 60% at 50% 40%, #6a1424 0%, #3a0a14 55%, #14030a 100%); }
-.in2-spot { background: radial-gradient(circle, rgba(255,214,110,.55) 0%, rgba(242,169,34,.22) 38%, transparent 68%); opacity: 0; animation: in2Spot 1.6s cubic-bezier(.2,.7,.2,1) .5s both; }
-.in2-idol { opacity: 0; animation: in2Focus 1.8s cubic-bezier(.2,.7,.2,1) .9s both, in2Drift 6s linear 2.7s both; filter: drop-shadow(0 0 28px rgba(246,217,138,.55)); }
-.in2-fade { opacity: 0; animation: in2Fade 1s ease-out both; }
-.in2-diya { opacity: 0; animation: in2Light .6s cubic-bezier(.2,.8,.2,1) var(--d) both; }
-.in2-diya-glow { background: radial-gradient(circle, rgba(255,200,80,.55), transparent 70%); }
-.in2-smoke { background: radial-gradient(circle, rgba(255,255,255,.22), transparent 70%); filter: blur(22px); opacity: 0; animation: in2Smoke 5s ease-out infinite; }
-.in2-bar { animation: in2Bar 5.2s linear both; }
-.in2-out { animation: in2Out 1.1s cubic-bezier(.6,0,.3,1) both; }
-@media (prefers-reduced-motion: reduce) { .in2-spot,.in2-idol,.in2-fade,.in2-diya,.in2-smoke,.in2-bar,.in2-out { animation: none; opacity: 1; } .in2-smoke { opacity: 0; } }
+/* ===== Intro v3: "Dhaker Bol" (Pujo elements pop in on a lal-par cream stage, iris-out exit) ===== */
+@keyframes in3Pop { 0% { opacity: 0; transform: scale(0) rotate(-24deg); } 60% { opacity: 1; transform: scale(1.18) rotate(6deg); } 100% { opacity: 1; transform: scale(1) rotate(0); } }
+@keyframes in3Bob { 0%,100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-7px) rotate(2deg); } }
+@keyframes in3Beat { 0%,100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes in3Spin { to { transform: rotate(360deg); } }
+@keyframes in3Bloom { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+@keyframes in3Bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes in3Out { 0% { clip-path: circle(150% at 50% 46%); } 100% { clip-path: circle(0% at 50% 46%); } }
+@keyframes in3Fall { 0% { opacity: 0; transform: translate3d(0,-10vh,0) rotate(0); } 10% { opacity: 1; } 100% { opacity: 1; transform: translate3d(var(--dx),110vh,0) rotate(var(--rot)); } }
+.in3-bg { background: radial-gradient(70% 60% at 50% 42%, #fffaf0 0%, #fdf3e6 60%, #f8e0c0 100%); }
+.in3-wheel { opacity: 0; animation: in3Bloom 1.2s cubic-bezier(.2,.8,.2,1) .2s both, in3Spin 40s linear 1.4s infinite; }
+.in3-pop { opacity: 0; animation: in3Pop .7s cubic-bezier(.3,1.4,.5,1) var(--d) both; }
+.in3-pop > * { animation: in3Bob 2.6s ease-in-out calc(var(--d) + .8s) infinite; }
+.in3-pop.in3-dhak { animation: in3Pop .7s cubic-bezier(.3,1.4,.5,1) var(--d) both; }
+.in3-dhak > * { animation: in3Beat .5s ease-in-out calc(var(--d) + .8s) infinite; transform-origin: 50% 70%; }
+.in3-petal { position: absolute; top: 0; opacity: 0; animation: in3Fall 6s linear var(--d) infinite; }
+.in3-bar { animation: in3Bar 5.2s linear both; }
+.in3-out { animation: in3Out 1s cubic-bezier(.7,0,.3,1) both; }
+@media (prefers-reduced-motion: reduce) { .in3-wheel,.in3-pop,.in3-pop > *,.in3-petal,.in3-bar,.in3-out { animation: none; opacity: 1; } .in3-petal { display: none; } }
