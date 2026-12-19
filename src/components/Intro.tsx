@@ -2,11 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import SectionSparkle from "./SectionSparkle";
 import Skyline from "./Skyline";
-import { Mandala } from "./Motif";
+import DurgaProtima from "./DurgaProtima";
+import KashPhool from "./KashPhool";
 import { Lantern } from "./Decor";
 
 // Landing-page intro (plays on a full load / reload, not on in-app navigation) — "The Pandal Gate":
-// a golden Bengal-roof gateway draws itself in the Sharod night -> a Pujo lamp descends and lights up -> the golden halo rises
+// a golden Bengal-roof gateway draws itself in the Sharod night -> two Pujo lamps descend and light up -> Maa Durga's protima rises
 // inside the gate -> PULACE appears with a golden shine -> the two alpana gate doors swing apart to reveal the hero.
 let played = false;
 const PLAY_MS = 4300;   // before the gates open
@@ -63,6 +64,11 @@ export default function Intro() {
         <SectionSparkle count={70} maxDpr={1} />
         <div className="pointer-events-none absolute bottom-0 left-1/2 w-[max(100%,1000px)] -translate-x-1/2 opacity-60"><div className="intro-rise"><Skyline className="w-full" /></div></div>
 
+        {/* kash phool (Sharod's white reeds) on both sides */}
+        <KashPhool seed={7} stalks={9} className="pointer-events-none absolute -left-3 bottom-0 h-[20%] max-h-[260px] sm:h-[30%] w-auto opacity-80" />
+        <KashPhool seed={13} stalks={9} className="pointer-events-none absolute -right-3 bottom-0 h-[20%] max-h-[260px] sm:h-[30%] w-auto opacity-80" />
+        <p className="intro-rise absolute inset-x-0 top-[3.5%] text-center font-script text-2xl text-[#f6d98a] sm:text-4xl" style={{ animationDelay: ".4s" }}>॥ জয় মা দুর্গা ॥</p>
+
         {/* the arch */}
         <div className="absolute inset-0 flex items-center justify-center">
           <div className="relative" style={{ height: "min(76vh, 600px)", aspectRatio: "300 / 420" }}>
@@ -79,15 +85,17 @@ export default function Intro() {
               <circle className="intro-rise" cx="150" cy="22" r="4" fill="#ffd96a" style={{ animationDelay: "1s", filter: "drop-shadow(0 0 6px #ffd96a)" }} />
             </svg>
 
-            {/* Pujo lamp descends from the apex and lights up */}
-            <div className="absolute left-1/2 top-[7%] -translate-x-1/2">
-              <div className="intro-drop" style={{ animationDelay: ".55s" }}>
-                <div className="intro-lamp"><Lantern id="intro-l" color="#e03a3e" len={30} className="swing h-auto w-[44px] sm:w-[56px]" /></div>
+            {/* two Pujo lamps descend beside the apex and light up */}
+            {[["left-[6%]", ".55s"], ["right-[6%]", ".7s"]].map(([pos, delay]) => (
+              <div key={pos} className={`absolute ${pos} top-[5%]`}>
+                <div className="intro-drop" style={{ animationDelay: delay }}>
+                  <div className="intro-lamp"><Lantern id={`intro-l-${pos.slice(0, 1)}`} color="#e03a3e" len={30} className="swing h-auto w-[34px] sm:w-[44px]" /></div>
+                </div>
               </div>
-            </div>
+            ))}
 
-            {/* golden halo rises inside the gateway */}
-            <Mandala id="intro-halo" className="intro-halo absolute bottom-[34%] left-1/2 h-[26%] w-auto -translate-x-1/2" />
+            {/* Maa Durga's protima rises inside the gateway */}
+            <DurgaProtima id="intro-durga" className="intro-halo absolute bottom-[34%] left-1/2 h-[54%] w-auto -translate-x-1/2" />
           </div>
         </div>
 
