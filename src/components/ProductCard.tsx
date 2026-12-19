@@ -15,7 +15,7 @@ export default function ProductCard({ p }: { p: Product }) {
   const href = `/products/${p.id}`;
 
   return (
-    <article className="gem-cap card-in group mt-2 flex flex-col rounded-lg border border-white bg-gradient-to-b from-white to-[#fcefe0] p-2.5 pt-4 shadow-sm transition duration-300 hover:-translate-y-1">
+    <article className="gem-cap card-in group mt-2 flex flex-col rounded-lg border border-white bg-gradient-to-b from-white to-[#fcefe0] p-2.5 pt-6 shadow-sm transition duration-300 hover:-translate-y-1">
       <div className="relative aspect-square overflow-hidden rounded-md bg-[#f8e5cf]">
         <Link href={href} aria-label={p.name} className="block h-full w-full">
           <Img src={p.img} alt={p.name} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
