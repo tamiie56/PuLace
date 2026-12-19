@@ -15,9 +15,6 @@ export default function Promos() {
         <div className="absolute inset-0 bg-gradient-to-r from-[#1c0508] via-[#1c0508]/80 to-transparent" />
         <CornerOrnament className="absolute right-0 top-[22px] z-[4]" />
         <Dhak className="absolute bottom-3 right-6 z-[3] hidden w-32 sm:block" />
-        <span className="twinkle gold" style={{ left: "46%", top: "28%" }} aria-hidden />
-        <span className="twinkle" style={{ left: "62%", top: "64%", animationDelay: ".8s" }} aria-hidden />
-        <span className="twinkle gold" style={{ left: "30%", top: "82%", animationDelay: "1.6s" }} aria-hidden />
         <div className="relative flex h-full min-h-[260px] flex-col justify-center p-6 sm:p-10">
           <h3 className="font-display text-4xl font-bold leading-[1.1] sm:text-5xl">Pujo Day<br /><span className="text-lime">Specials </span><span className="wiggle">🎁</span></h3>
           <p className="mt-4 text-xs leading-relaxed">Pujo gifts they’ll actually wear.<br />Free Pujo gift box over $75.</p>

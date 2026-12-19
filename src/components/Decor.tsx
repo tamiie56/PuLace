@@ -1,26 +1,29 @@
 // Small festive SVG decorations (static markup; animated with CSS classes).
-// A hanging Pujo lamp (prodip) with a little Bengal temple roof. `color` is the colour of the glass, `len` the length of the string.
-export function Lantern({ color = "#c1121f", len = 24, id = "b", className = "" }: { color?: string; len?: number; id?: string; className?: string }) {
+// A hanging brass prodip (jhulano pradip): chain, finial, three chains holding a boat-shaped diya with a flame and a small ghonta (bell).
+// `color` tints the flame and tassel, `len` is the length of the chain, `lit` switches the flame + glow on or off.
+// (Kept under the name `Lantern` so every page that hangs one keeps working.)
+export function Lantern({ color = "#c1121f", len = 24, id = "b", className = "", lit = true }: { color?: string; len?: number; id?: string; className?: string; lit?: boolean }) {
   return (
     <svg className={className} width="34" height={len + 82} viewBox={`0 0 34 ${len + 82}`} aria-hidden="true">
       <defs>
-        <radialGradient id={`ln-${id}`} cx=".5" cy=".55" r=".6">
-          <stop offset="0" stopColor="#fff4c4" /><stop offset=".45" stopColor={color} /><stop offset="1" stopColor={color} stopOpacity=".75" />
-        </radialGradient>
-        <radialGradient id={`lg-${id}`}><stop offset="0" stopColor="#ffd96a" stopOpacity=".55" /><stop offset="1" stopColor="#ffd96a" stopOpacity="0" /></radialGradient>
+        <linearGradient id={`ln-${id}`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff0b8" /><stop offset=".5" stopColor="#f2a922" /><stop offset="1" stopColor="#a8761a" /></linearGradient>
+        <radialGradient id={`lg-${id}`}><stop offset="0" stopColor="#ffd96a" stopOpacity=".6" /><stop offset="1" stopColor="#ffd96a" stopOpacity="0" /></radialGradient>
+        <linearGradient id={`lf-${id}`} x1="0" y1="1" x2="0" y2="0"><stop offset="0" stopColor={color} /><stop offset=".55" stopColor="#ffb02e" /><stop offset="1" stopColor="#fff8d8" /></linearGradient>
       </defs>
-      <line x1="17" y1="0" x2="17" y2={len} stroke="#d98c12" strokeWidth="1.2" />
+      <line x1="17" y1="0" x2="17" y2={len} stroke="#d98c12" strokeWidth="1.3" strokeDasharray="2.4 2" />
       <g transform={`translate(0 ${len})`}>
-        <circle cx="17" cy="42" r="30" fill={`url(#lg-${id})`} />
-        <circle cx="17" cy="3" r="3" fill="none" stroke="#f2a922" strokeWidth="1.6" />
-        <path d="M17 4 Q17 12 27 18 H7 Q17 12 17 4 Z" fill="#f2a922" />
-        <path d="M7 18 Q17 14 27 18 Z" fill="#d98c12" />
-        <path d="M8 18 H26 L30 46 Q30 56 24 62 H10 Q4 56 4 46 Z" fill={`url(#ln-${id})`} stroke="#f2a922" strokeWidth="1.6" />
-        <path d="M17 18 V62 M11 18 Q8 40 10.5 62 M23 18 Q26 40 23.5 62" fill="none" stroke="#f2a922" strokeWidth="1" opacity=".85" />
-        <ellipse className="flame" cx="17" cy="42" rx="3" ry="5.5" fill="#fff8d8" />
-        <path d="M9 62 H25 L22 69 H12 Z" fill="#f2a922" />
-        <line x1="17" y1="69" x2="17" y2="76" stroke="#f2a922" strokeWidth="1.4" />
-        <circle cx="17" cy="78" r="2.4" fill="#f2a922" />
+        {lit && <circle cx="17" cy="44" r="30" fill={`url(#lg-${id})`} />}
+        <circle cx="17" cy="3" r="3" fill="none" stroke={`url(#ln-${id})`} strokeWidth="1.6" />
+        <ellipse cx="17" cy="9" rx="2.6" ry="3.6" fill={`url(#ln-${id})`} />
+        <path d="M17,12 L4,44 M17,12 L30,44 M17,12 L17,40" fill="none" stroke="#d98c12" strokeWidth="1" />
+        {lit && <path className="flame" d="M17,26 Q23,35 17,43 Q11,35 17,26 Z" fill={`url(#lf-${id})`} style={{ filter: "drop-shadow(0 0 4px #ffd96a)" }} />}
+        <path d="M2,44 Q17,64 32,44 Q30,53 23,57 H11 Q4,53 2,44 Z" fill={`url(#ln-${id})`} stroke="#8a5f12" strokeWidth=".7" />
+        <ellipse cx="17" cy="44" rx="15" ry="3.2" fill={lit ? "#5a2410" : "#3a1608"} stroke="#8a5f12" strokeWidth=".6" />
+        <path d="M9,52 Q17,57 25,52" fill="none" stroke="#fff4d0" strokeOpacity=".6" strokeWidth=".8" />
+        <line x1="17" y1="57" x2="17" y2="62" stroke="#f2a922" strokeWidth="1.2" />
+        <path d="M12,69 Q12,62 17,62 Q22,62 22,69 Z" fill={`url(#ln-${id})`} stroke="#8a5f12" strokeWidth=".5" />
+        <circle cx="17" cy="71" r="1.5" fill="#f2a922" />
+        <path d="M17,72 L14,80 M17,72 L17,82 M17,72 L20,80" stroke={color} strokeWidth="1.4" strokeLinecap="round" />
       </g>
     </svg>
   );

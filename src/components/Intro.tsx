@@ -15,9 +15,9 @@ const OPEN_MS = 1150;   // gates slide apart
 const BG = "radial-gradient(55% 60% at 50% 38%, rgba(242,169,34,.34), transparent 70%), radial-gradient(45% 40% at 12% 85%, rgba(209,42,63,.34), transparent 70%), radial-gradient(45% 40% at 90% 80%, rgba(209,42,63,.30), transparent 70%), linear-gradient(180deg,#5a0f1a 0%,#8c1426 60%,#4a0e17 100%)";
 const LATTICE = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23f6d98a' stroke-opacity='.10' stroke-width='1'%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(0 32 32)'/%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(45 32 32)'/%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(90 32 32)'/%3E%3Cellipse cx='32' cy='19.84' rx='4.8' ry='10.88' transform='rotate(135 32 32)'/%3E%3Ccircle cx='32' cy='32' r='3.52'/%3E%3Ccircle cx='0' cy='0' r='8.96'/%3E%3Ccircle cx='64' cy='0' r='8.96'/%3E%3Ccircle cx='0' cy='64' r='8.96'/%3E%3Ccircle cx='64' cy='64' r='8.96'/%3E%3C/g%3E%3C/svg%3E\")";
 
-// curved "chala" gateway outlines (viewBox 0 0 300 420)
-const ARCH_OUT = "M24,420 V176 C24,160 10,156 -6,140 C60,128 120,70 150,6 C180,70 240,128 306,140 C290,156 276,160 276,176 V420";
-const ARCH_IN = "M44,420 V184 C44,170 36,168 28,160 C84,146 128,92 150,34 C172,92 216,146 272,160 C264,168 256,170 256,184 V420";
+// round chalchitra gateway outlines (viewBox 0 0 300 420)
+const ARCH_OUT = "M24,420 V150 A126,126 0 0 1 276,150 V420";
+const ARCH_IN = "M44,420 V150 A106,106 0 0 1 256,150 V420";
 
 export default function Intro() {
   const [phase, setPhase] = useState<"play" | "open" | "done">(() => (played ? "done" : "play"));
@@ -76,7 +76,7 @@ export default function Intro() {
               <path className="intro-draw" d={ARCH_OUT} pathLength={1} fill="none" stroke="#f6d98a" strokeWidth="3" strokeLinecap="round" style={{ filter: "drop-shadow(0 0 8px rgba(246,217,138,.8))" }} />
               <path className="intro-draw" d={ARCH_IN} pathLength={1} fill="none" stroke="#f2a922" strokeOpacity=".8" strokeWidth="1.5" strokeLinecap="round" style={{ animationDelay: ".25s" }} />
               {/* little gold finial at the apex */}
-              <circle className="intro-rise" cx="150" cy="2" r="4" fill="#ffd96a" style={{ animationDelay: "1s", filter: "drop-shadow(0 0 6px #ffd96a)" }} />
+              <circle className="intro-rise" cx="150" cy="22" r="4" fill="#ffd96a" style={{ animationDelay: "1s", filter: "drop-shadow(0 0 6px #ffd96a)" }} />
             </svg>
 
             {/* Pujo lamp descends from the apex and lights up */}

@@ -6,6 +6,7 @@ import SectionSparkle from "./SectionSparkle";
 import Skyline from "./Skyline";
 import { Mandala, Flower8 } from "./Motif";
 import KashPhool from "./KashPhool";
+import { Lantern } from "./Decor";
 
 const tags = ["Ashtami Whites", "Pandal-Hopping Comfort", "Kids' Pujo Pairs", "Dhunuchi-Dance Runners", "Gift-Boxed Pairs", "Shoe Care Kit"];
 
@@ -19,29 +20,7 @@ const lanterns = [
 ];
 
 function Pradip({ color, len, lit, id }: { color: string; len: number; lit: boolean; id: string }) {
-  return (
-    <svg className="swing w-14 sm:w-[72px]" viewBox={`0 0 34 ${len + 82}`} aria-hidden="true">
-      <defs>
-        <radialGradient id={`fl-${id}`} cx=".5" cy=".55" r=".6">
-          <stop offset="0" stopColor="#fff4c4" /><stop offset=".45" stopColor={color} /><stop offset="1" stopColor={color} stopOpacity=".75" />
-        </radialGradient>
-        <radialGradient id={`fg-${id}`}><stop offset="0" stopColor="#ffd96a" stopOpacity=".8" /><stop offset="1" stopColor="#ffd96a" stopOpacity="0" /></radialGradient>
-      </defs>
-      <line x1="17" y1="0" x2="17" y2={len} stroke="#d98c12" strokeWidth="1.2" />
-      <g transform={`translate(0 ${len})`}>
-        <circle cx="17" cy="42" r="32" fill={`url(#fg-${id})`} style={{ opacity: lit ? 1 : 0, transition: "opacity .6s" }} />
-        <circle cx="17" cy="3" r="3" fill="none" stroke="#f2a922" strokeWidth="1.6" />
-        <path d="M17 4 Q17 12 27 18 H7 Q17 12 17 4 Z" fill="#f2a922" />
-        <path d="M7 18 Q17 14 27 18 Z" fill="#d98c12" />
-        <path d="M8 18 H26 L30 46 Q30 56 24 62 H10 Q4 56 4 46 Z" fill={lit ? `url(#fl-${id})` : "#3a0f16"} stroke="#f2a922" strokeWidth="1.6" style={{ transition: "fill .6s" }} />
-        <path d="M17 18 V62 M11 18 Q8 40 10.5 62 M23 18 Q26 40 23.5 62" fill="none" stroke="#f2a922" strokeWidth="1" opacity=".85" />
-        {lit && <ellipse className="flame" cx="17" cy="42" rx="3" ry="5.5" fill="#fff8d8" />}
-        <path d="M9 62 H25 L22 69 H12 Z" fill="#f2a922" />
-        <line x1="17" y1="69" x2="17" y2="76" stroke="#f2a922" strokeWidth="1.4" />
-        <circle cx="17" cy="78" r="2.4" fill="#f2a922" />
-      </g>
-    </svg>
-  );
+  return <Lantern id={id} color={color} len={len} lit={lit} className="swing h-auto w-14 sm:w-[72px]" />;
 }
 
 // Interactive "light the prodip" scene: tap the lamps to light them and reveal Pujo perks.
@@ -78,11 +57,11 @@ export default function PujaLamps() {
             <div className="relative aspect-[4/5] overflow-hidden rounded-[22px] bg-[linear-gradient(180deg,#3a0a12_0%,#7a1424_60%,#b3202c_100%)] sm:aspect-[16/10]">
               <Mandala id="fan-halo" className="halo-glow pointer-events-none absolute -right-4 top-[44%] w-[26%] max-w-[170px] opacity-90" />
               <Skyline className="pointer-events-none absolute bottom-0 left-1/2 w-[max(100%,760px)] -translate-x-1/2 opacity-80" />
-              {/* faint curved "chala" gateways glowing behind the lamps */}
+              {/* faint round chalchitra arches glowing behind the prodip */}
               <svg className="arch-glow pointer-events-none absolute inset-x-0 top-0 h-full w-full" viewBox="0 0 1000 625" preserveAspectRatio="none" aria-hidden="true">
                 {[0, 1, 2].map((k) => {
-                  const x = 70 + k * 300, w = 260, m = x + w / 2;
-                  return <path key={k} d={`M${x},625 V300 C${x},286 ${x - 14},282 ${x - 28},268 C${x + 40},230 ${m - 30},130 ${m},40 C${m + 30},130 ${x + w - 40},230 ${x + w + 28},268 C${x + w + 14},282 ${x + w},286 ${x + w},300 V625`} fill="rgba(246,217,138,.04)" stroke="#f2a922" strokeOpacity=".35" strokeWidth="2" vectorEffect="non-scaling-stroke" />;
+                  const x = 70 + k * 300, w = 260;
+                  return <path key={k} d={`M${x},625 V250 A${w / 2},${w / 2} 0 0 1 ${x + w},250 V625`} fill="rgba(246,217,138,.04)" stroke="#f2a922" strokeOpacity=".35" strokeWidth="2" vectorEffect="non-scaling-stroke" />;
                 })}
               </svg>
               {/* little alpana flowers swinging on gold threads between the lamps */}
